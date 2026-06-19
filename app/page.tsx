@@ -72,13 +72,9 @@ export default function Home() {
   Voici mes informations :
   
   Prestation : ${service}
-  
   Nom : ${name}
-  
   Téléphone : ${phone}
-  
   Date souhaitée : ${date}
-  
   Heure souhaitée : ${time}
   
   ${message
@@ -97,7 +93,7 @@ export default function Home() {
   const isFormValid = name && phone && service && date && time;
 
   return (
-    <main className="text-center bg-white">
+    <main className="text-center bg-white text-black">
 
       <section id="hero" className="flex flex-col items-center min-h-screen justify-center ">
 
