@@ -14,15 +14,18 @@ type ServiceCardProps = {
     title: string;
     price: string;
     description?: string;
+    onSelect: () => void;
 };
+
 
 export default function ServiceCard({
     title,
     price,
     description,
+    onSelect,
 }: ServiceCardProps) {
     return (
-        <div className="rounded-xl border p-6 shadow-md transition hover:shadow-xl text-center flex flex-col min-h-[180px]">
+        <div onClick={onSelect} className="cursor-pointer rounded-xl border p-6 shadow-md transition hover:shadow-xl text-center flex flex-col min-h-[180px]">
             <h3 className={`${anton.className} text-2xl`}>
                 {title}
             </h3>

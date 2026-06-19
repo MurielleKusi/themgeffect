@@ -5,6 +5,7 @@ import Image
 import ServiceCard from "@/components/ServiceCard";
 import { useState } from "react";
 import { Anton, Great_Vibes } from "next/font/google";
+import CalBooking from "@/components/CalBooking";
 
 const anton = Anton({
   weight: "400",
@@ -65,26 +66,19 @@ export default function Home() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
+  const formattedDate = new Date(date).toLocaleDateString("fr-BE");
   const whatsappMessage = `Bonjour TheMgEffect,
 
-  Je souhaiterais réserver une prestation de maquillage.
-  
-  Voici mes informations :
-  
-  Prestation : ${service}
-  Nom : ${name}
-  Téléphone : ${phone}
-  Date souhaitée : ${date}
-  Heure souhaitée : ${time}
-  
-  ${message
-      ? `Informations complémentaires :
-  ${message}
-  
-  `
-      : ""}
-  
-  Merci d'avance et au plaisir d'échanger avec vous.`;
+Je souhaiterais réserver une prestation de maquillage.
+
+Prestation : ${service}
+Nom : ${name}
+Téléphone : ${phone}
+Date souhaitée : ${formattedDate}
+Heure souhaitée : ${time}
+${message ? `Informations complémentaires : ${message}` : ""}
+
+Merci d'avance et au plaisir d'échanger avec vous.`;
 
   const whatsappLink = `https://wa.me/32485680704?text=${encodeURIComponent(
     whatsappMessage
@@ -128,7 +122,14 @@ export default function Home() {
               key={service.title}
               title={service.title}
               price={service.price}
-              description={service.description} />
+              description={service.description}
+              onSelect={() => {
+                setService(service.title);
+                document
+                  .getElementById("reservation")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            />
           ))}
 
         </div>
@@ -167,15 +168,39 @@ export default function Home() {
       }
 
       <section id="reservation" className="px-6 py-12">
-        <h2 className="mb-10 text-3xl font-bold">
-          Réservation
-        </h2>
 
-        <p className="mb-8 text-gray-600">
-          Remplissez le formulaire ci-dessous pour envoyer votre demande de réservation via WhatsApp.
-        </p>
+        <section id="reservation" className="px-6 py-20">
+          <h2 className="mb-4 text-3xl font-bold">
+            Réservation
+          </h2>
 
-        <form className="mx-auto flex max-w-lg flex-col gap-4">
+          <p className="mx-auto mb-10 max-w-2xl text-gray-700">
+            Choisissez directement un créneau disponible dans le calendrier ci-dessous.
+          </p>
+
+          <CalBooking />
+        </section>
+
+        <section id="contact" className="px-6 py-20 text-center">
+          <h2 className="mb-4 text-3xl font-bold">
+            Une question ?
+          </h2>
+
+          <p className="mx-auto mb-8 max-w-xl text-gray-600">
+            Pour toute demande particulière, réservation de groupe ou question concernant nos prestations, contactez-nous directement sur WhatsApp.
+          </p>
+
+          <a
+            href="https://wa.me/32485680704"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-full bg-[#DCC7D9] px-8 py-4 text-black transition hover:bg-black hover:text-white"
+          >
+            Contacter sur WhatsApp
+          </a>
+        </section>
+
+        {/*<form className="mx-auto flex max-w-lg flex-col gap-4">
           <label className="text-left">Nom *</label>
           <input
             type="text"
@@ -299,7 +324,7 @@ focus:outline-none
           >
             Réserver via WhatsApp
           </a>
-        </form>
+        </form>*/}
       </section>
 
       <footer className="border-t px-6 py-10 text-center">
@@ -312,12 +337,12 @@ focus:outline-none
         </p>
 
         <a
-  href="https://www.instagram.com/themgeffect_?utm_source=qr"
-  target="_blank"
-  className="text-sm hover:text-[#CFAFC9]"
->
-  Instagram
-</a>
+          href="https://www.instagram.com/themgeffect_?utm_source=qr"
+          target="_blank"
+          className="text-sm hover:text-[#CFAFC9]"
+        >
+          Instagram
+        </a>
 
         <div className="mb-6 flex justify-center gap-6 text-sm">
           <a href="#services" className="hover:text-[#CFAFC9]">
